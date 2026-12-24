@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OffNight — 睡眠健康互動原型</title>
+  <style>
+    :root {
+      --bg-backdrop: #070B14;
+      --bg-navy: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-soft: #162033;
+      --bg-card-elev: #283548;
+      --border-slate: #334155;
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-dim: #D97706;
+      --ivory: #F1F5F9;
+      --muted: #94A3B8;
+      --slate-bar: #475569;
+      --overlay-dark: #090D16;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #162033 0%, var(--bg-backdrop) 70%);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Centered 390x844 iPhone Frame */
+    .phone-frame {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      background: var(--bg-navy);
+      border-radius: 44px;
+      border: 6px solid #1E293B;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px #334155;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Warm Eye-Care Tint Overlay */
+    .eye-care-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      background: rgba(251, 146, 60, 0);
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    /* Top Status Bar */
+    .status-bar {
+      height: 40px;
+      padding: 10px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ivory);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+    }
+
+    .dynamic-island {
+      width: 104px;
+      height: 22px;
+      background: #060911;
+      border-radius: 999px;
+      position: absolute;
+      left: 50%;
+      top: 9px;
+      transform: translateX(-50%);
+    }
+
+    /* Main Scrollable Content */
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 20px 92px;
+      scrollbar-width: none;
+    }
+    .app-content::-webkit-scrollbar { display: none; }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlide 0.24s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .view.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Common */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ivory);
+      letter-spacing: -0.25px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brand-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-slate);
+      border-radius: 20px;
+      padding: 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .banner-card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-slate);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ivory);
+    }
+
+    .amber-text { color: var(--amber); font-weight: 600; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Circular Sleep Ring */
+    .dial-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 172px;
+      height: 172px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-glow {
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+    }
+
+    .ring-label { font-size: 12px; color: var(--muted); }
+    .ring-hours { font-size: 34px; font-weight: 600; color: var(--ivory); line-height: 1.1; }
+    .ring-hours span { font-size: 16px; color: var(--amber); margin-left: 2px; }
+    .ring-badge {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-slate);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .time-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .time-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-slate);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .time-title { font-size: 12px; color: var(--muted); }
+    .time-val { font-size: 20px; font-weight: 600; color: var(--ivory); margin-top: 2px; }
+
+    .adjust-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .step-btn {
+      flex: 1;
+      min-height: 44px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--border-slate);
+      border-radius: 14px;
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .step-btn:hover { background: #334155; }
+    .step-btn:active { transform: scale(0.98); }
+
+    /* Toggles */
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .control-title { font-size: 15px; font-weight: 500; color: var(--ivory); }
+    .control-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .switch {
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--border-slate);
+      border: 1px solid var(--border-slate);
+      padding: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .switch.on {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+    .switch-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: block;
+    }
+    .switch.on .switch-thumb {
+      transform: translateX(22px);
+      background: var(--bg-navy);
+    }
+
+    /* Pill Selector */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--border-slate);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Pulsing Dot */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulseDot 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* Primary & Secondary CTAs */
+    .cta-primary {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 18px;
+      background: var(--amber);
+      color: var(--bg-navy);
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .cta-primary:hover { background: #FCD34D; }
+    .cta-primary:active { transform: scale(0.985); }
+
+    .cta-secondary {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 16px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .cta-secondary:hover { background: rgba(251, 191, 36, 0.22); }
+
+    /* View 2: Ritual Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ritual-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-slate);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .ritual-item.selected {
+      border-color: var(--amber);
+      background: #233044;
+    }
+
+    .ritual-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ritual-step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-card-elev);
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ritual-item.selected .ritual-step-badge {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .ritual-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-slate);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-mini-btn:hover { color: var(--ivory); border-color: #475569; }
+
+    .duration-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-elev);
+      color: var(--ivory);
+      margin-right: 4px;
+    }
+    .ritual-item.selected .duration-pill {
+      background: var(--amber);
+      color: var(--bg-navy);
+    }
+
+    /* Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-card-elev);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid var(--bg-navy);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+
+    .warmth-slider {
+      background: linear-gradient(90deg, #FB923C 0%, #FBBF24 55%, #FDE68A 100%) !important;
+    }
+
+    /* View 4: Insights Chart */
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 138px;
+      padding-top: 18px;
+      position: relative;
+    }
+    .target-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56px;
+      border-top: 1.5px dashed rgba(251, 191, 36, 0.7);
+      pointer-events: none;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+    .bar-track {
+      width: 16px;
+      border-radius: 999px;
+      background: var(--slate-bar);
+      position: relative;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .bar-col.active .bar-track, .bar-col:hover .bar-track {
+      background: #64748B;
+      transform: scaleY(1.03);
+    }
+    .bar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .tooltip-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-slate);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 78px;
+      background: rgba(22, 32, 51, 0.96);
+      border-top: 1px solid var(--border-slate);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px 16px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      transition: color 0.18s ease;
+    }
+    .nav-btn.active { color: var(--amber); }
+    .nav-btn svg { width: 22px; height: 22px; }
+
+    /* Immersive Ritual Execution Overlay */
+    .immersive-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--overlay-dark);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 24px 34px;
+      animation: fadeSlide 0.28s ease;
+    }
+    .immersive-overlay.open { display: flex; }
+    .immersive-overlay.sleeping {
+      background: linear-gradient(180deg, #04070E 0%, #070C18 100%);
+      transition: background 0.6s ease;
+    }
+    .overlay-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .overlay-pane.hidden { display: none; }
+
+    @keyframes breatheGlow {
+      0%, 100% { transform: scale(0.96); opacity: 0.22; }
+      50% { transform: scale(1.1); opacity: 0.45; }
+    }
+    .breathe-circle-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, transparent 70%);
+      animation: breatheGlow 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .timer-ring {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      background: #0F172A;
+      border: 1px solid #1E293B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto;
+    }
+    .timer-digits {
+      font-size: 46px;
+      font-weight: 600;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" id="phoneFrame">
+    <!-- Dynamic Eye-Care Tint Overlay -->
+    <div class="eye-care-tint" id="eyeCareTint"></div>
+
+    <!-- iPhone Status Bar -->
+    <div class="status-bar">
+      <span class="tabular">22:30</span>
+      <div class="dynamic-island"></div>
+      <span style="font-size: 12px; color: var(--muted);">5G · 86%</span>
+    </div>
+
+    <!-- Main Content Views -->
+    <div class="app-content">
+
+      <!-- VIEW 1: 今晚 (Tonight) -->
+      <section class="view active" id="view-tonight">
+        <div class="header-row">
+          <span class="date-label">12月9日 週三</span>
+          <span class="brand-pill">OffNight</span>
+        </div>
+
+        <div class="banner-card">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>距離建議就寢還有 <span class="amber-text tabular" id="countdownHint">45</span> 分鐘</span>
+        </div>
+
+        <div class="card dial-wrapper">
+          <div class="ring-box">
+            <div class="ring-glow"></div>
+            <svg class="ring-svg" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="82" fill="none" stroke="#283548" stroke-width="14" />
+              <circle id="sleepArc" cx="100" cy="100" r="82" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" stroke-dasharray="343 515" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-label">目標睡眠時長</span>
+              <div class="ring-hours tabular" id="sleepHoursDisplay">8.0<span>小時</span></div>
+              <span class="ring-badge">理想睡眠區間</span>
+            </div>
+          </div>
+
+          <div class="time-grid">
+            <div class="time-box">
+              <div>
+                <div class="time-title">預計就寢</div>
+                <div class="time-val tabular" id="bedtimeDisplay">23:15</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <div class="time-box">
+              <div>
+                <div class="time-title">預計起床</div>
+                <div class="time-val tabular" id="waketimeDisplay">07:15</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3C281" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+          </div>
+
+          <div class="adjust-row">
+            <button class="step-btn" onclick="adjustBedtime(-15)">− 15 分鐘就寢</button>
+            <button class="step-btn" onclick="adjustBedtime(15)">+ 15 分鐘就寢</button>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div class="control-row">
+              <div>
+                <div class="control-title">就寢前 15 分鐘溫柔提醒</div>
+                <div class="control-desc" id="reminderSubtext">已啟用：柔和風鈴</div>
+              </div>
+              <button class="switch on" id="reminderToggle" onclick="toggleReminder()" aria-label="就寢前 15 分鐘溫柔提醒">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+            <div class="pill-group" id="reminderStyleGroup">
+              <button class="pill-btn active" onclick="selectReminderStyle(this, '柔和風鈴')">柔和風鈴</button>
+              <button class="pill-btn" onclick="selectReminderStyle(this, '輕柔震動')">輕柔震動</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta-primary" onclick="openImmersiveOverlay()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          開始睡前緩衝
+        </button>
+      </section>
+
+      <!-- VIEW 2: 儀式 (Ritual) -->
+      <section class="view" id="view-ritual">
+        <div>
+          <h1 class="page-title">睡前 Me-Time 儀式</h1>
+          <div style="margin-top: 10px;">
+            <span class="brand-pill tabular" id="totalRitualBadge">總緩衝時長：40 分鐘</span>
+          </div>
+        </div>
+
+        <div class="timeline-list" id="ritualTimeline"></div>
+
+        <div>
+          <div style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">活動模組庫（點擊加入）</div>
+          <div class="pill-group" style="margin-top: 0;">
+            <button class="pill-btn" onclick="addRitualItem('閱讀')">+ 閱讀</button>
+            <button class="pill-btn" onclick="addRitualItem('冥想')">+ 冥想</button>
+            <button class="pill-btn" onclick="addRitualItem('輕音樂')">+ 輕音樂</button>
+            <button class="pill-btn" onclick="addRitualItem('自由書寫')">+ 自由書寫</button>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 14px;" id="fineTunePanel">
+          <div>
+            <div class="header-row" style="margin-bottom: 10px;">
+              <span class="control-title" id="selectedActivityTitle">閱讀時長設定</span>
+              <span class="amber-text tabular" id="selectedDurationLabel">15 分鐘</span>
+            </div>
+            <input type="range" id="ritualDurationSlider" min="10" max="20" step="1" value="15" oninput="updateSelectedDuration(this.value)" />
+            <div class="header-row" style="margin-top: 6px; font-size: 12px; color: var(--muted);">
+              <span>10 分鐘</span>
+              <span>20 分鐘</span>
+            </div>
+          </div>
+
+          <div style="height: 1px; background: var(--border-slate);"></div>
+
+          <div>
+            <div style="font-size: 13px; color: var(--muted);">背景聲景</div>
+            <div class="pill-group" id="soundscapeGroup">
+              <button class="pill-btn active" onclick="selectSoundscape(this, '雨聲白噪音')">雨聲白噪音</button>
+              <button class="pill-btn" onclick="selectSoundscape(this, '溫暖鋼琴')">溫暖鋼琴</button>
+              <button class="pill-btn" onclick="selectSoundscape(this, '營火微聲')">營火微聲</button>
+              <button class="pill-btn" onclick="selectSoundscape(this, '無聲')">無聲</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta-secondary" onclick="openImmersiveOverlay()">
+          立即開始這套儀式
+        </button>
+      </section>
+
+      <!-- VIEW 3: 專注 (Focus) -->
+      <section class="view" id="view-focus">
+        <div>
+          <h1 class="page-title">專注與數位斷捨離</h1>
+          <p class="page-subtitle">在睡前為大腦降低資訊干擾</p>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div style="font-size: 13px; color: var(--muted);">自動啟動時間</div>
+            <div class="pill-group" id="declutterTimingGroup">
+              <button class="pill-btn" onclick="selectTiming(this, '15')">就寢前 15 分鐘</button>
+              <button class="pill-btn active" onclick="selectTiming(this, '30')">就寢前 30 分鐘</button>
+              <button class="pill-btn" onclick="selectTiming(this, '60')">就寢前 60 分鐘</button>
+            </div>
+          </div>
+
+          <div style="height: 1px; background: var(--border-slate);"></div>
+
+          <div class="control-row">
+            <span class="control-title">過濾高刺激通知（社群、工作訊息）</span>
+            <button class="switch on" id="filterSocialToggle" onclick="toggleFocusSwitch(this)">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="control-row">
+            <span class="control-title">僅允許緊急聯絡人</span>
+            <button class="switch on" id="emergencyOnlyToggle" onclick="toggleFocusSwitch(this)">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <div style="font-size: 12px; color: var(--amber); background: var(--amber-soft); padding: 8px 12px; border-radius: 12px;" id="focusSummaryText">
+            將於就寢前 30 分鐘自動過濾高刺激通知，並保留緊急聯絡人。
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="control-row">
+            <span class="control-title">自動開啟濾藍光與深色模式</span>
+            <button class="switch on" id="eyeCareToggle" onclick="toggleEyeCare(this)">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <div>
+            <div class="header-row" style="margin-bottom: 10px;">
+              <span class="control-title">色溫調節</span>
+              <span class="amber-text tabular" id="colorTempLabel">3100K 暖夜光</span>
+            </div>
+            <input type="range" class="warmth-slider" id="colorTempSlider" min="2700" max="4500" step="100" value="3100" oninput="updateColorTemp(this.value)" />
+            <div class="header-row" style="margin-top: 6px; font-size: 12px; color: var(--muted);">
+              <span>2700K 極暖琥珀</span>
+              <span>4500K 柔和微光</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--bg-card-soft); display: flex; flex-direction: column; gap: 10px;">
+          <div class="header-row">
+            <span class="control-title">今日睡眠衛教小貼士</span>
+            <button class="pill-btn" style="min-height: 32px; padding: 4px 12px;" onclick="nextTip()">換一則</button>
+          </div>
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6;" id="sleepTipText">
+            睡前一小時遠離電子藍光，改看紙本書籍或聆聽放鬆音樂，有助於自然分泌褪黑激素。
+          </p>
+        </div>
+      </section>
+
+      <!-- VIEW 4: 紀錄 (Insights) -->
+      <section class="view" id="view-insights">
+        <div>
+          <h1 class="page-title">作息與緩衝紀錄</h1>
+          <p class="page-subtitle">不追求完美分數，看見規律就很好</p>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="header-row">
+            <span class="control-title">本週入睡節奏</span>
+            <span class="brand-pill tabular">本週緩衝儀式達成率 85%</span>
+          </div>
+
+          <div class="chart-bars" id="weeklyChart">
+            <div class="target-line"></div>
+          </div>
+
+          <div class="tooltip-box" id="chartTooltip">
+            <span id="tooltipDay">週三 · 緩衝 40 分鐘</span>
+            <span class="amber-text tabular" id="tooltipWindow">23:10 – 07:05</span>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div class="control-desc">平均睡眠時長</div>
+            <div style="font-size: 24px; font-weight: 600; margin-top: 2px;" class="tabular">7 小時 48 分</div>
+            <div class="control-desc" style="margin-top: 2px;">依你的打卡紀錄</div>
+          </div>
+          <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--bg-card-elev); display: flex; align-items: center; justify-content: center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div class="control-desc">平均睡前緩衝</div>
+            <div style="font-size: 24px; font-weight: 600; color: var(--amber); margin-top: 2px;" class="tabular">36 分鐘</div>
+            <div class="control-desc" style="margin-top: 2px;">比上週多 6 分鐘</div>
+          </div>
+          <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--bg-card-elev); display: flex; align-items: center; justify-content: center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E3C281" stroke-width="2"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/></svg>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button class="nav-btn active" data-view="tonight" onclick="switchView('tonight', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>今晚</span>
+      </button>
+      <button class="nav-btn" data-view="ritual" onclick="switchView('ritual', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span>儀式</span>
+      </button>
+      <button class="nav-btn" data-view="focus" onclick="switchView('focus', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>專注</span>
+      </button>
+      <button class="nav-btn" data-view="insights" onclick="switchView('insights', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>紀錄</span>
+      </button>
+    </nav>
+
+    <!-- Special Overlay: Immersive Ritual Execution & Sleeping Mode -->
+    <div class="immersive-overlay" id="immersiveOverlay">
+      <!-- Pane 1: Ritual Execution -->
+      <div class="overlay-pane" id="ritualOverlayPane">
+        <div class="header-row">
+          <span class="brand-pill" id="overlayStepLabel">步驟 1/3：閱讀</span>
+          <button class="pill-btn" style="min-height: 36px;" onclick="closeImmersiveOverlay()">結束儀式</button>
+        </div>
+
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px;">
+          <div style="font-size: 14px; color: var(--muted);" id="overlaySoundLabel">背景聲景：雨聲白噪音</div>
+
+          <div class="timer-ring" id="timerRing">
+            <div class="breathe-circle-glow"></div>
+            <div class="timer-digits" id="overlayTimerDigits">15:00</div>
+            <div style="font-size: 13px; color: var(--amber);" id="overlayStatusText">專注緩衝中</div>
+          </div>
+
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 260px;" id="overlayHelperText">
+            時間到將自動銜接下一項活動，無須緊盯螢幕
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" id="overlayControls">
+          <button class="step-btn" id="overlayPauseBtn" onclick="toggleOverlayPause()">暫停</button>
+          <button class="cta-primary" style="min-height: 44px; font-size: 14px; border-radius: 14px;" onclick="advanceOverlayStep()">下一項</button>
+        </div>
+      </div>
+
+      <!-- Pane 2: Active Sleeping Mode -->
+      <div class="overlay-pane hidden" id="sleepOverlayPane">
+        <div class="header-row">
+          <span class="brand-pill" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--amber);"></span>
+            睡眠中
+          </span>
+          <span class="tabular" style="font-size: 13px; color: var(--muted);" id="sleepModeStartBadge">入睡時間：23:15</span>
+        </div>
+
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+          <div class="timer-ring" style="background: #060B15; border-color: #162033; width: 208px; height: 208px;">
+            <div class="breathe-circle-glow" style="opacity: 0.25;"></div>
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <div style="font-size: 20px; font-weight: 600; color: var(--ivory); letter-spacing: 0.4px;">晚安 · 已進入睡眠時間</div>
+            <div class="tabular" style="font-size: 14px; color: var(--amber);" id="sleepStartTimeText">入睡時間：23:15</div>
+          </div>
+
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 260px;">
+            安心休息，醒來時點擊下方按鈕紀錄本次睡眠
+          </p>
+        </div>
+
+        <button class="cta-primary" onclick="wakeUpAndLogSleep()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          我起床了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navigation
+    function switchView(viewId, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // View 1: Sleep Goal Logic
+    let bedtimeMinutes = 23 * 60 + 15; // 23:15
+    const waketimeMinutes = 7 * 60 + 15; // 07:15
+    let reminderOn = true;
+    let reminderStyle = '柔和風鈴';
+
+    function formatTime(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      const h = Math.floor(m / 60);
+      const min = m % 60;
+      return String(h).padStart(2, '0') + ':' + String(min).padStart(2, '0');
+    }
+
+    function adjustBedtime(delta) {
+      bedtimeMinutes += delta;
+      const bedFormatted = formatTime(bedtimeMinutes);
+      document.getElementById('bedtimeDisplay').textContent = bedFormatted;
+
+      let sleepMins = (waketimeMinutes + 1440 - (bedtimeMinutes % 1440)) % 1440;
+      if (sleepMins < 240) sleepMins += 720;
+      const hours = (sleepMins / 60).toFixed(1);
+      document.getElementById('sleepHoursDisplay').innerHTML = hours + '<span>小時</span>';
+
+      const circumference = 515;
+      const arcLen = Math.min(circumference, Math.max(120, Math.round((sleepMins / 720) * circumference)));
+      document.getElementById('sleepArc').setAttribute('stroke-dasharray', `${arcLen} ${circumference}`);
+
+      const diffFromNow = Math.max(5, ((bedtimeMinutes % 1440) - (22 * 60 + 30) + 1440) % 1440);
+      document.getElementById('countdownHint').textContent = diffFromNow;
+    }
+
+    function toggleReminder() {
+      reminderOn = !reminderOn;
+      const sw = document.getElementById('reminderToggle');
+      const group = document.getElementById('reminderStyleGroup');
+      const sub = document.getElementById('reminderSubtext');
+      sw.classList.toggle('on', reminderOn);
+      group.style.display = reminderOn ? 'flex' : 'none';
+      sub.textContent = reminderOn ? '已啟用：' + reminderStyle : '提醒已暫時關閉';
+    }
+
+    function selectReminderStyle(btn, style) {
+      reminderStyle = style;
+      document.querySelectorAll('#reminderStyleGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('reminderSubtext').textContent = '已啟用：' + style;
+    }
+
+    // View 2: Ritual Timeline Logic
+    let ritualList = [
+      { id: 1, title: '閱讀', minutes: 15 },
+      { id: 2, title: '冥想', minutes: 10 },
+      { id: 3, title: '輕音樂', minutes: 15 }
+    ];
+    let selectedRitualId = 1;
+    let currentSoundscape = '雨聲白噪音';
+    let nextId = 4;
+
+    function renderRitualList() {
+      const container = document.getElementById('ritualTimeline');
+      container.innerHTML = '';
+      let total = 0;
+
+      ritualList.forEach((item, idx) => {
+        total += item.minutes;
+        const div = document.createElement('div');
+        div.className = 'ritual-item' + (item.id === selectedRitualId ? ' selected' : '');
+        div.onclick = () => selectRitual(item.id);
+
+        div.innerHTML = `
+          <div class="ritual-left">
+            <div class="ritual-step-badge">${idx + 1}</div>
+            <div>
+              <div class="control-title">${item.title}</div>
+              <div class="control-desc">步驟 ${idx + 1}</div>
+            </div>
+          </div>
+          <div class="ritual-actions">
+            <span class="duration-pill tabular">${item.minutes} 分鐘</span>
+            <button class="icon-mini-btn" title="上移" onclick="event.stopPropagation(); moveRitual(${idx}, -1)">↑</button>
+            <button class="icon-mini-btn" title="下移" onclick="event.stopPropagation(); moveRitual(${idx}, 1)">↓</button>
+            <button class="icon-mini-btn" title="移除" onclick="event.stopPropagation(); removeRitual(${item.id})">×</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('totalRitualBadge').textContent = `總緩衝時長：${total} 分鐘`;
+      const activeItem = ritualList.find(i => i.id === selectedRitualId) || ritualList[0];
+      if (activeItem) {
+        selectedRitualId = activeItem.id;
+        document.getElementById('selectedActivityTitle').textContent = activeItem.title + '時長設定';
+        document.getElementById('selectedDurationLabel').textContent = activeItem.minutes + ' 分鐘';
+        document.getElementById('ritualDurationSlider').value = activeItem.minutes;
+      }
+    }
+
+    function selectRitual(id) {
+      selectedRitualId = id;
+      renderRitualList();
+    }
+
+    function moveRitual(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= ritualList.length) return;
+      [ritualList[idx], ritualList[target]] = [ritualList[target], ritualList[idx]];
+      renderRitualList();
+    }
+
+    function removeRitual(id) {
+      if (ritualList.length <= 1) return;
+      ritualList = ritualList.filter(i => i.id !== id);
+      if (selectedRitualId === id) selectedRitualId = ritualList[0].id;
+      renderRitualList();
+    }
+
+    function addRitualItem(title) {
+      const item = { id: nextId++, title, minutes: 15 };
+      ritualList.push(item);
+      selectedRitualId = item.id;
+      renderRitualList();
+    }
+
+    function updateSelectedDuration(val) {
+      const item = ritualList.find(i => i.id === selectedRitualId);
+      if (item) {
+        item.minutes = parseInt(val, 10);
+        renderRitualList();
+      }
+    }
+
+    function selectSoundscape(btn, name) {
+      currentSoundscape = name;
+      document.querySelectorAll('#soundscapeGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // View 3: Focus & Eye-Care Logic
+    let declutterLead = '30';
+    function selectTiming(btn, mins) {
+      declutterLead = mins;
+      document.querySelectorAll('#declutterTimingGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateFocusSummary();
+    }
+
+    function toggleFocusSwitch(btn) {
+      btn.classList.toggle('on');
+      updateFocusSummary();
+    }
+
+    function updateFocusSummary() {
+      const filterSocial = document.getElementById('filterSocialToggle').classList.contains('on');
+      const emergencyOnly = document.getElementById('emergencyOnlyToggle').classList.contains('on');
+      const parts = [];
+      if (filterSocial) parts.push('過濾高刺激通知');
+      if (emergencyOnly) parts.push('僅保留緊急聯絡人');
+      document.getElementById('focusSummaryText').textContent =
+        parts.length > 0
+          ? `將於就寢前 ${declutterLead} 分鐘自動${parts.join('，並')}。`
+          : `目前未啟用通知過濾，僅保留排程提醒。`;
+    }
+
+    function toggleEyeCare(btn) {
+      btn.classList.toggle('on');
+      const isOn = btn.classList.contains('on');
+      document.getElementById('eyeCareTint').style.opacity = isOn ? '1' : '0';
+    }
+
+    function updateColorTemp(val) {
+      const k = parseInt(val, 10);
+      const label = k <= 3000 ? '極暖琥珀' : k <= 3700 ? '暖夜光' : '柔和微光';
+      document.getElementById('colorTempLabel').textContent = `${k}K ${label}`;
+      const warmthRatio = (4500 - k) / (4500 - 2700); // 0 to 1
+      const alpha = (0.02 + warmthRatio * 0.16).toFixed(2);
+      document.getElementById('eyeCareTint').style.background = `rgba(251, 146, 60, ${alpha})`;
+    }
+
+    const tips = [
+      '睡前一小時遠離電子藍光，改看紙本書籍或聆聽放鬆音樂，有助於自然分泌褪黑激素。',
+      '保持臥室溫度在 18°C 至 20°C 之間，微涼環境能幫助核心體溫自然下降，更快進入深層睡眠。',
+      '若躺在床上超過 20 分鐘仍睡不著，不妨起身閱讀几頁溫和文字，等有睡意再回到床上。'
+    ];
+    let tipIdx = 0;
+    function nextTip() {
+      tipIdx = (tipIdx + 1) % tips.length;
+      document.getElementById('sleepTipText').textContent = tips[tipIdx];
+    }
+
+    // View 4: Weekly Chart
+    const weekData = [
+      { day: '週一', height: 84, wind: '40 分鐘', window: '23:15 – 07:15' },
+      { day: '週二', height: 96, wind: '45 分鐘', window: '23:05 – 07:10' },
+      { day: '週三', height: 68, wind: '40 分鐘', window: '23:10 – 07:05' },
+      { day: '週四', height: 80, wind: '35 分鐘', window: '23:20 – 07:15' },
+      { day: '週五', height: 56, wind: '25 分鐘', window: '23:45 – 07:30' },
+      { day: '週六', height: 64, wind: '30 分鐘', window: '23:35 – 07:45' },
+      { day: '週日', height: 82, wind: '40 分鐘', window: '23:15 – 07:15' }
+    ];
+
+    function renderWeeklyChart() {
+      const container = document.getElementById('weeklyChart');
+      weekData.forEach((d, idx) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col' + (idx === 2 ? ' active' : '');
+        col.onclick = () => {
+          document.querySelectorAll('.bar-col').forEach(c => c.classList.remove('active'));
+          col.classList.add('active');
+          document.getElementById('tooltipDay').textContent = `${d.day} · 緩衝 ${d.wind}`;
+          document.getElementById('tooltipWindow').textContent = d.window;
+        };
+        col.innerHTML = `
+          <div class="bar-track" style="height: ${d.height}px;">
+            <span class="bar-dot"></span>
+          </div>
+          <span style="font-size: 12px; color: var(--muted);">${d.day}</span>
+        `;
+        container.appendChild(col);
+      });
+    }
+
+    // Immersive Overlay Timer
+    let overlayStepIdx = 0;
+    let overlaySecondsLeft = 900;
+    let overlayPaused = false;
+    let overlayInterval = null;
+
+    function openImmersiveOverlay() {
+      overlayStepIdx = 0;
+      overlayPaused = false;
+      document.getElementById('overlayPauseBtn').textContent = '暫停';
+      document.getElementById('overlayControls').style.display = 'grid';
+      const overlay = document.getElementById('immersiveOverlay');
+      overlay.classList.remove('sleeping');
+      overlay.classList.add('open');
+      document.getElementById('ritualOverlayPane').classList.remove('hidden');
+      document.getElementById('sleepOverlayPane').classList.add('hidden');
+      loadOverlayStep();
+      startOverlayTimer();
+    }
+
+    function loadOverlayStep() {
+      const step = ritualList[overlayStepIdx];
+      overlaySecondsLeft = step.minutes * 60;
+      document.getElementById('overlayStepLabel').textContent = `步驟 ${overlayStepIdx + 1}/${ritualList.length}：${step.title}`;
+      document.getElementById('overlaySoundLabel').textContent = `背景聲景：${currentSoundscape}`;
+      document.getElementById('overlayStatusText').textContent = '專注緩衝中';
+      document.getElementById('overlayHelperText').textContent = '時間到將自動銜接下一項活動，無須緊盯螢幕';
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(overlaySecondsLeft / 60);
+      const s = overlaySecondsLeft % 60;
+      document.getElementById('overlayTimerDigits').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startOverlayTimer() {
+      clearInterval(overlayInterval);
+      overlayInterval = setInterval(() => {
+        if (!overlayPaused && overlaySecondsLeft > 0) {
+          overlaySecondsLeft--;
+          updateTimerDisplay();
+          if (overlaySecondsLeft === 0) advanceOverlayStep();
+        }
+      }, 1000);
+    }
+
+    function toggleOverlayPause() {
+      overlayPaused = !overlayPaused;
+      document.getElementById('overlayPauseBtn').textContent = overlayPaused ? '繼續' : '暫停';
+      document.getElementById('overlayStatusText').textContent = overlayPaused ? '已暫停' : '專注緩衝中';
+    }
+
+    function enterSleepingMode() {
+      clearInterval(overlayInterval);
+      const sleepStartStr = formatTime(bedtimeMinutes);
+      document.getElementById('sleepModeStartBadge').textContent = `入睡時間：${sleepStartStr}`;
+      document.getElementById('sleepStartTimeText').textContent = `入睡時間：${sleepStartStr}`;
+      document.getElementById('immersiveOverlay').classList.add('sleeping');
+      document.getElementById('ritualOverlayPane').classList.add('hidden');
+      document.getElementById('sleepOverlayPane').classList.remove('hidden');
+    }
+
+    function advanceOverlayStep() {
+      if (overlayStepIdx < ritualList.length - 1) {
+        overlayStepIdx++;
+        loadOverlayStep();
+      } else {
+        enterSleepingMode();
+      }
+    }
+
+    function wakeUpAndLogSleep() {
+      const sleepStartStr = formatTime(bedtimeMinutes);
+      const wakeStr = formatTime(waketimeMinutes);
+      weekData[2].window = `${sleepStartStr} – ${wakeStr}`;
+      const container = document.getElementById('weeklyChart');
+      container.innerHTML = '<div class="target-line"></div>';
+      renderWeeklyChart();
+      closeImmersiveOverlay();
+      const tonightBtn = document.querySelector('.nav-btn[data-view="tonight"]');
+      switchView('tonight', tonightBtn);
+    }
+
+    function closeImmersiveOverlay() {
+      clearInterval(overlayInterval);
+      const overlay = document.getElementById('immersiveOverlay');
+      overlay.classList.remove('open');
+      overlay.classList.remove('sleeping');
+    }
+
+    // Init
+    renderRitualList();
+    renderWeeklyChart();
+    updateColorTemp(4300);
+  </script>
+</body>
+</html>

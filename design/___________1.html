@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="zh-Hant" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OffNight — 專注</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f2d910099d2e28e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#162033',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#283548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#334155',
+        'outline-variant': '#475569',
+        'primary': '#FBBF24',
+        'on-primary': '#0F172A',
+        'primary-container': '#402D00',
+        'on-primary-container': '#FFDF9F',
+        'secondary': '#E3C281',
+        'on-secondary': '#261A00',
+        'tertiary': '#64748B',
+        'on-tertiary': '#F6F9FB',
+        'warm-peach': '#FB923C',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="w-full max-w-[390px] mx-auto min-h-screen bg-surface flex flex-col relative">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-6 pb-28 flex flex-col gap-6">
+
+      <!-- 1. Header -->
+      <header class="flex flex-col gap-1.5">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">專注與數位斷捨離</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">在睡前為大腦降低資訊干擾</p>
+      </header>
+
+      <!-- 2. Digital Declutter Control Card -->
+      <section aria-label="數位斷捨離控制">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-container border border-outline p-4 flex flex-col gap-4">
+          <!-- Schedule Row -->
+          <div class="min-h-[48px] flex items-center justify-between gap-3 pb-3 border-b border-outline">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">自動啟動時間</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary bg-primary-container px-3 py-1 rounded-full tabular-nums">就寢前 30 分鐘</span>
+          </div>
+
+          <!-- Mode Selector Toggle 1 -->
+          <label class="min-h-[48px] flex items-center justify-between gap-4 cursor-pointer">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">過濾高刺激通知（社群、工作訊息）</span>
+            <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border border-primary bg-primary p-1 transition-colors duration-state-change ease-state-change">
+              <span class="pointer-events-none inline-block h-6 w-6 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </label>
+
+          <!-- Mode Selector Toggle 2 -->
+          <label class="min-h-[48px] flex items-center justify-between gap-4 cursor-pointer pt-1 border-t border-outline">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">僅允許緊急聯絡人</span>
+            <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border border-primary bg-primary p-1 transition-colors duration-state-change ease-state-change">
+              <span class="pointer-events-none inline-block h-6 w-6 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </label>
+        </article>
+      </section>
+
+      <!-- 3. Night Eye-Care Settings Card -->
+      <section aria-label="夜間護眼設定">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-container border border-outline p-4 flex flex-col gap-4">
+          <label class="min-h-[48px] flex items-center justify-between gap-4 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">visibility</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">自動開啟濾藍光與深色模式</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border border-primary bg-primary p-1 transition-colors duration-state-change ease-state-change">
+              <span class="pointer-events-none inline-block h-6 w-6 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </label>
+
+          <!-- Warmth / Color Temperature Slider -->
+          <label class="flex flex-col gap-2.5 pt-3 border-t border-outline">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">色溫調節</span>
+              <span id="warmth-label" data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">2700K 暖夜光</span>
+            </div>
+            <input type="range" min="2000" max="4000" value="2700" step="100" oninput="document.getElementById(&#39;warmth-label&#39;).textContent = this.value + &#39;K 暖夜光&#39;" class="w-full h-2.5 rounded-full appearance-none bg-gradient-to-r from-warm-peach to-primary accent-on-surface cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">極暖琥珀</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">柔和微光</span>
+            </div>
+          </label>
+        </article>
+      </section>
+
+      <!-- 4. Daily Sleep Hygiene Tip Card -->
+      <section aria-label="今日睡眠衛教小貼士">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-container border border-outline p-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">lightbulb</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">今日睡眠衛教小貼士</h2>
+          </div>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty leading-relaxed">
+            睡前一小時遠離電子藍光，改看紙本書籍或聆聽放鬆音樂，有助於自然分泌褪黑激素。
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-surface-container-low border-t border-outline px-2 py-2">
+      <div class="grid grid-cols-4 gap-1">
+        <a href="../tonight-home/TonightHome.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bedtime</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">今晚</span>
+        </a>
+        <a href="../ritual-routine/RitualRoutine.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">self_improvement</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">儀式</span>
+        </a>
+        <a href="../focus-declutter/FocusDeclutter.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-primary rounded-md">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_paused</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">專注</span>
+        </a>
+        <a href="../insights-rhythm/InsightsRhythm.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">紀錄</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      const thumb = btn.querySelector('span');
+      if (next) {
+        btn.classList.remove('bg-outline', 'border-outline');
+        btn.classList.add('bg-primary', 'border-primary');
+        thumb.classList.remove('translate-x-0', 'bg-on-surface-variant');
+        thumb.classList.add('translate-x-6', 'bg-on-primary');
+      } else {
+        btn.classList.remove('bg-primary', 'border-primary');
+        btn.classList.add('bg-outline', 'border-outline');
+        thumb.classList.remove('translate-x-6', 'bg-on-primary');
+        thumb.classList.add('translate-x-0', 'bg-on-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

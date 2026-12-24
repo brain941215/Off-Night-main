@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="zh-Hant" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OffNight — 今晚</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f2d910099d2e28e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#162033',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#283548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#334155',
+        'outline-variant': '#475569',
+        'primary': '#FBBF24',
+        'on-primary': '#0F172A',
+        'primary-container': '#402D00',
+        'on-primary-container': '#FFDF9F',
+        'secondary': '#E3C281',
+        'on-secondary': '#261A00',
+        'tertiary': '#64748B',
+        'on-tertiary': '#F6F9FB',
+        'warm-peach': '#FB923C',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="w-full max-w-[390px] mx-auto min-h-screen bg-surface flex flex-col relative">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-6 pb-28 flex flex-col gap-6">
+
+      <!-- 1. Top Status Area -->
+      <header class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">12月9日 週三</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary-container px-3 py-1 rounded-full">OffNight</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-outline px-4 py-3 flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">nights_stay</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            距離建議就寢還有 <span id="bedtime-countdown" class="text-primary font-semibold tabular-nums">45</span> 分鐘
+          </p>
+        </div>
+      </header>
+
+      <!-- 2. Core Circular Time Dial -->
+      <section aria-label="智慧睡眠目標設定" class="flex flex-col items-center gap-4 py-2">
+        <div class="relative w-64 h-64 flex items-center justify-center">
+          <!-- Soft ambient moonlight glow -->
+          <div class="absolute inset-6 rounded-full bg-primary opacity-10 blur-2xl pointer-events-none"></div>
+
+          <!-- Circular Sleep Ring SVG -->
+          <svg viewBox="0 0 240 240" class="w-full h-full -rotate-90" aria-hidden="true">
+            <!-- Base track -->
+            <circle cx="120" cy="120" r="96" fill="none" stroke="currentColor" stroke-width="14" class="text-surface-container-high"></circle>
+            <!-- Optimal sleep window arc (approx 8 hours = 66.7% of 12h dial) -->
+            <circle id="sleep-ring-arc" cx="120" cy="120" r="96" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="402 603" stroke-dashoffset="0" class="text-primary transition-all duration-state-change ease-state-change"></circle>
+          </svg>
+
+          <!-- Bedtime Handle (top, 23:15) -->
+          <div class="absolute top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-surface-container border-2 border-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">bedtime</span>
+          </div>
+
+          <!-- Wake Handle (bottom-left at ~240deg, 07:15) -->
+          <div class="absolute bottom-14 left-6 w-8 h-8 rounded-full bg-surface-container border-2 border-secondary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">wb_twilight</span>
+          </div>
+
+          <!-- Center Readout -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-1 pointer-events-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">目標睡眠時長</span>
+            <div class="flex items-baseline gap-1">
+              <span id="sleep-hours-val" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">8.0</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary">小時</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-2.5 py-0.5 rounded-full border border-outline mt-1">理想睡眠區間</span>
+          </div>
+        </div>
+
+        <!-- Bedtime & Wake Time Readout Row with +/- 15m Controls -->
+        <div class="w-full grid grid-cols-2 gap-3">
+          <!-- Bedtime Card -->
+          <div class="rounded-lg bg-surface-container border border-outline p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">預計就寢</span>
+                <span id="bedtime-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">23:15</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">bedtime</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="adjustSleepTime(&#39;bed&#39;, -15)" aria-label="提早就寢 15 分鐘" class="min-h-10 rounded-md bg-surface-container-high border border-outline text-on-surface hover:border-primary active:scale-95 transition-colors duration-state-change ease-state-change flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <button type="button" onclick="adjustSleepTime(&#39;bed&#39;, 15)" aria-label="延後就寢 15 分鐘" class="min-h-10 rounded-md bg-surface-container-high border border-outline text-on-surface hover:border-primary active:scale-95 transition-colors duration-state-change ease-state-change flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Wake Time Card -->
+          <div class="rounded-lg bg-surface-container border border-outline p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">預計起床</span>
+                <span id="waketime-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">07:15</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">wb_sunny</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="adjustSleepTime(&#39;wake&#39;, -15)" aria-label="提早起床 15 分鐘" class="min-h-10 rounded-md bg-surface-container-high border border-outline text-on-surface hover:border-primary active:scale-95 transition-colors duration-state-change ease-state-change flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <button type="button" onclick="adjustSleepTime(&#39;wake&#39;, 15)" aria-label="延後起床 15 分鐘" class="min-h-10 rounded-md bg-surface-container-high border border-outline text-on-surface hover:border-primary active:scale-95 transition-colors duration-state-change ease-state-change flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Reminder Controls -->
+      <section aria-label="提醒設定" class="flex flex-col gap-3">
+        <!-- Toggle Row: Gentle Reminder -->
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="w-full min-h-[56px] flex items-center justify-between gap-4 rounded-lg bg-surface-container border border-outline px-4 py-3.5 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">就寢前 15 分鐘溫柔提醒</span>
+            <span data-design-text-token="body-md" id="toggle-desc-reminder" class="font-body text-body-md text-on-surface-variant">提示音與輕柔震動</span>
+          </div>
+          <button type="button" id="reminder-switch" role="switch" aria-checked="true" aria-describedby="toggle-desc-reminder" onclick="toggleSwitch(this)" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border border-primary bg-primary p-1 transition-colors duration-state-change ease-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- 4. Primary CTA Button -->
+      <div class="pt-1">
+        <!-- COMPONENT: button-primary -->
+        <a href="../ritual-routine/RitualRoutine.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label hover:bg-secondary active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bedtime</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">開始睡前緩衝</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-surface-container-low border-t border-outline px-2 py-2">
+      <div class="grid grid-cols-4 gap-1">
+        <a href="../tonight-home/TonightHome.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-primary rounded-md">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bedtime</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">今晚</span>
+        </a>
+        <a href="../ritual-routine/RitualRoutine.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">self_improvement</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">儀式</span>
+        </a>
+        <a href="../focus-declutter/FocusDeclutter.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications_paused</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">專注</span>
+        </a>
+        <a href="../insights-rhythm/InsightsRhythm.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">紀錄</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let bedtimeMinutes = 23 * 60 + 15; // 23:15
+    let waketimeMinutes = 7 * 60 + 15; // 07:15
+
+    function formatClock(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      const h = Math.floor(m / 60);
+      const min = m % 60;
+      return String(h).padStart(2, '0') + ':' + String(min).padStart(2, '0');
+    }
+
+    function adjustSleepTime(target, delta) {
+      if (target === 'bed') {
+        bedtimeMinutes = (bedtimeMinutes + delta + 1440) % 1440;
+      } else {
+        waketimeMinutes = (waketimeMinutes + delta + 1440) % 1440;
+      }
+
+      document.getElementById('bedtime-val').textContent = formatClock(bedtimeMinutes);
+      document.getElementById('waketime-val').textContent = formatClock(waketimeMinutes);
+
+      let sleepMins = (waketimeMinutes - bedtimeMinutes + 1440) % 1440;
+      if (sleepMins < 180) sleepMins += 720;
+      const hours = (sleepMins / 60).toFixed(1);
+      document.getElementById('sleep-hours-val').textContent = hours;
+
+      const circumference = 603;
+      const arcLen = Math.min(circumference, Math.max(120, Math.round((sleepMins / 720) * circumference)));
+      document.getElementById('sleep-ring-arc').setAttribute('stroke-dasharray', `${arcLen} ${circumference}`);
+
+      const nowMins = 22 * 60 + 30;
+      const diffMins = (bedtimeMinutes - nowMins + 1440) % 1440;
+      document.getElementById('bedtime-countdown').textContent = diffMins;
+    }
+
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      const thumb = btn.querySelector('span');
+      if (next) {
+        btn.classList.remove('bg-outline', 'border-outline');
+        btn.classList.add('bg-primary', 'border-primary');
+        thumb.classList.remove('translate-x-0', 'bg-on-surface-variant');
+        thumb.classList.add('translate-x-6', 'bg-on-primary');
+      } else {
+        btn.classList.remove('bg-primary', 'border-primary');
+        btn.classList.add('bg-outline', 'border-outline');
+        thumb.classList.remove('translate-x-6', 'bg-on-primary');
+        thumb.classList.add('translate-x-0', 'bg-on-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

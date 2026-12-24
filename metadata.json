@@ -1,0 +1,6 @@
+{
+  "name": "OffNight",
+  "description": "專為現代人設計的深色系睡前緩衝與作息節奏陪伴應用，提供智慧睡眠目標圓環、Me-Time 儀式編排、數位斷捨離與溫柔護眼調節。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

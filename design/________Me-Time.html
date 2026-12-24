@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="zh-Hant" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OffNight — 儀式</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f2d910099d2e28e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#162033',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#283548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#334155',
+        'outline-variant': '#475569',
+        'primary': '#FBBF24',
+        'on-primary': '#0F172A',
+        'primary-container': '#402D00',
+        'on-primary-container': '#FFDF9F',
+        'secondary': '#E3C281',
+        'on-secondary': '#261A00',
+        'tertiary': '#64748B',
+        'on-tertiary': '#F6F9FB',
+        'warm-peach': '#FB923C',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes gentleBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.25; }
+      50% { transform: scale(1.08); opacity: 0.45; }
+    }
+    .animate-breathe {
+      animation: gentleBreathe 4s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="w-full max-w-[390px] mx-auto min-h-screen bg-surface flex flex-col relative">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-6 pb-28 flex flex-col gap-6">
+
+      <!-- 1. Header -->
+      <header class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">睡前 Me-Time 儀式</h1>
+        </div>
+        <div class="inline-flex self-start items-center gap-2 rounded-full bg-surface-container border border-outline px-3.5 py-1.5">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">總緩衝時長：40 分鐘</span>
+        </div>
+      </header>
+
+      <!-- 2. Ritual Timeline Cards -->
+      <section aria-label="今晚儀式順序" class="flex flex-col gap-3">
+        <!-- Step 1: 閱讀 (Selected for fine-tuning) -->
+        <div role="button" tabindex="0" data-step="0" data-title="閱讀" data-minutes="15" onclick="selectActivity(this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="activity-card w-full rounded-lg bg-surface-container border border-primary px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <div class="activity-icon w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">閱讀</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">步驟 1 · 紙本書籍</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-md" class="activity-badge font-label text-label-md text-on-primary bg-primary px-3 py-1 rounded-full tabular-nums shrink-0">15 分鐘</span>
+        </div>
+
+        <!-- Step 2: 冥想 -->
+        <div role="button" tabindex="0" data-step="1" data-title="冥想" data-minutes="10" onclick="selectActivity(this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="activity-card w-full rounded-lg bg-surface-container border border-outline px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <div class="activity-icon w-9 h-9 rounded-md bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">self_improvement</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">冥想</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">步驟 2 · 腹式呼吸</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-md" class="activity-badge font-label text-label-md text-on-surface bg-surface-container-high border border-outline px-3 py-1 rounded-full tabular-nums shrink-0">10 分鐘</span>
+        </div>
+
+        <!-- Step 3: 輕音樂 -->
+        <div role="button" tabindex="0" data-step="2" data-title="輕音樂" data-minutes="15" onclick="selectActivity(this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="activity-card w-full rounded-lg bg-surface-container border border-outline px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <div class="activity-icon w-9 h-9 rounded-md bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">music_note</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">輕音樂</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">步驟 3 · 自然白噪音</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-md" class="activity-badge font-label text-label-md text-on-surface bg-surface-container-high border border-outline px-3 py-1 rounded-full tabular-nums shrink-0">15 分鐘</span>
+        </div>
+      </section>
+
+      <!-- 3. Activity Module Library & Fine-Tune Controls -->
+      <section aria-label="模組庫與細節微調" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2.5">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">活動模組庫（點擊加入或調整）</h2>
+          <div class="flex flex-wrap gap-2">
+            <button data-component-id="chip-action-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-primary-container border border-primary text-on-primary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">閱讀</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-surface-container border border-outline text-on-surface hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">self_improvement</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">冥想</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-surface-container border border-outline text-on-surface hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">music_note</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">輕音樂</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-surface-container border border-outline text-on-surface hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">自由書寫</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fine-Tune Panel for Selected Item -->
+        <div class="rounded-lg bg-surface-container border border-outline p-4 flex flex-col gap-4">
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span id="ritual-slider-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">閱讀時長設定</span>
+              <span id="ritual-duration-val" data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">15 分鐘</span>
+            </div>
+            <input id="ritual-duration-slider" type="range" min="10" max="20" value="15" step="1" oninput="updateActivityDuration(this.value)" class="w-full h-2 rounded-full appearance-none bg-surface-container-high accent-primary cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">10 分鐘</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">20 分鐘</span>
+            </div>
+          </label>
+
+          <div class="pt-3 border-t border-outline flex flex-col gap-2.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">背景聲景</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectSoundscape(this)" aria-pressed="true" class="sound-chip min-h-10 px-3.5 py-1.5 rounded-full bg-primary-container border border-primary text-on-primary-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">雨聲白噪音</span>
+              </button>
+              <button type="button" onclick="selectSoundscape(this)" aria-pressed="false" class="sound-chip min-h-10 px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface">
+                <span data-design-text-token="label-md" class="font-label text-label-md">溫暖鋼琴</span>
+              </button>
+              <button type="button" onclick="selectSoundscape(this)" aria-pressed="false" class="sound-chip min-h-10 px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface">
+                <span data-design-text-token="label-md" class="font-label text-label-md">無聲</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Immersive Execution Preview Card -->
+      <section aria-label="沉浸式執行畫面預覽">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-container border border-outline p-5 flex flex-col items-center text-center gap-3 relative overflow-hidden">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">沉浸式執行畫面預覽</span>
+
+          <!-- Breathing Glow + Minimal Timer -->
+          <div class="relative w-32 h-32 flex items-center justify-center my-1">
+            <div class="absolute inset-2 rounded-full bg-primary animate-breathe blur-xl pointer-events-none"></div>
+            <div class="relative w-28 h-28 rounded-full border border-outline bg-surface flex flex-col items-center justify-center gap-0.5">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">14:20</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">閱讀中</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            時間到將自動銜接下一項活動
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-surface-container-low border-t border-outline px-2 py-2">
+      <div class="grid grid-cols-4 gap-1">
+        <a href="../tonight-home/TonightHome.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bedtime</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">今晚</span>
+        </a>
+        <a href="../ritual-routine/RitualRoutine.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-primary rounded-md">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">self_improvement</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">儀式</span>
+        </a>
+        <a href="../focus-declutter/FocusDeclutter.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications_paused</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">專注</span>
+        </a>
+        <a href="../insights-rhythm/InsightsRhythm.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface rounded-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-label">紀錄</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let activeCard = document.querySelector('.activity-card[data-step="0"]');
+
+    function selectActivity(card) {
+      document.querySelectorAll('.activity-card').forEach(el => {
+        el.classList.remove('border-primary');
+        el.classList.add('border-outline');
+        const icon = el.querySelector('.activity-icon');
+        icon.classList.remove('bg-primary-container', 'text-primary');
+        icon.classList.add('bg-surface-container-high', 'text-on-surface');
+        const badge = el.querySelector('.activity-badge');
+        badge.classList.remove('text-on-primary', 'bg-primary');
+        badge.classList.add('text-on-surface', 'bg-surface-container-high', 'border', 'border-outline');
+      });
+
+      activeCard = card;
+      card.classList.remove('border-outline');
+      card.classList.add('border-primary');
+      const icon = card.querySelector('.activity-icon');
+      icon.classList.remove('bg-surface-container-high', 'text-on-surface');
+      icon.classList.add('bg-primary-container', 'text-primary');
+      const badge = card.querySelector('.activity-badge');
+      badge.classList.remove('text-on-surface', 'bg-surface-container-high', 'border', 'border-outline');
+      badge.classList.add('text-on-primary', 'bg-primary');
+
+      const title = card.dataset.title;
+      const mins = card.dataset.minutes;
+      document.getElementById('ritual-slider-title').textContent = title + '時長設定';
+      document.getElementById('ritual-duration-slider').value = mins;
+      document.getElementById('ritual-duration-val').textContent = mins + ' 分鐘';
+    }
+
+    function updateActivityDuration(val) {
+      document.getElementById('ritual-duration-val').textContent = val + ' 分鐘';
+      if (activeCard) {
+        activeCard.dataset.minutes = val;
+        activeCard.querySelector('.activity-badge').textContent = val + ' 分鐘';
+      }
+    }
+
+    function selectSoundscape(btn) {
+      document.querySelectorAll('.sound-chip').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        el.classList.remove('bg-primary-container', 'border-primary', 'text-on-primary-container');
+        el.classList.add('bg-surface-container-high', 'border-outline', 'text-on-surface-variant');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-surface-container-high', 'border-outline', 'text-on-surface-variant');
+      btn.classList.add('bg-primary-container', 'border-primary', 'text-on-primary-container');
+    }
+  </script>
+
+
+</body></html>
